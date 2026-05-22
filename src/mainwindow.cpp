@@ -137,14 +137,16 @@ void MainWindow::onCalculateClicked() {
         // 3. Извлечение переменных
         std::vector<char> variables = extractVariables(ast);
         
+        // Эта проверка теперь дублирующая, но оставим для надежности
         if (variables.empty()) {
             deleteAST(ast);
-            throw std::runtime_error("Формула не содержит переменных");
+            throw std::runtime_error("Формула не содержит переменных. Используйте буквы a-z или A-Z для обозначения переменных");
         }
         
         if (variables.size() > 10) {
             deleteAST(ast);
-            throw std::runtime_error("Слишком много переменных (максимум 10)");
+            throw std::runtime_error("Слишком много переменных (максимум 10). Обнаружено: " + 
+                                    std::to_string(variables.size()) + " переменных");
         }
         
         // 4. Генерация таблицы

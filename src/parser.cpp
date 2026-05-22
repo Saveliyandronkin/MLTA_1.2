@@ -1,5 +1,6 @@
 #include "parser.h"
 #include <stdexcept>
+#include <set>
 
 Parser::Parser(const std::vector<Token>& tokens) : tokens(tokens), currentPos(0) {}
 
@@ -34,6 +35,20 @@ ExprNode* Parser::parse() {
     if (tokens.empty()) {
         throw std::runtime_error("Пустая формула");
     }
+    
+    // Проверяем, есть ли хоть одна переменная в токенах
+    bool hasVariable = false;
+    for (const auto& token : tokens) {
+        if (token.type == TOKEN_VARIABLE) {
+            hasVariable = true;
+            break;
+        }
+    }
+    
+    if (!hasVariable) {
+        throw std::runtime_error("Формула не содержит переменных. Используйте буквы a-z или A-Z для переменных");
+    }
+    
     ExprNode* result = parseExpression();
     if (current().type != TOKEN_END) {
         throw std::runtime_error("Синтаксическая ошибка: лишние символы в конце формулы");

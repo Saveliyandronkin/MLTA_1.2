@@ -14,10 +14,31 @@ std::vector<Token> tokenize(const std::string& input) {
             continue;
         }
         
-        // Переменные (буквы)
+        // Переменные или ключевые слова
         if (std::isalpha(c)) {
-            tokens.push_back(Token(c));
-            i++;
+            std::string word;
+            while (i < input.length() && std::isalpha(input[i])) {
+                word += input[i];
+                i++;
+            }
+            
+            // Проверка на ключевые слова true/false
+            if (word == "true" || word == "True" || word == "TRUE" ||
+                word == "false" || word == "False" || word == "FALSE") {
+                // Выдаём понятную ошибку
+                tokens.push_back(Token("Константы 'true'/'false' не поддерживаются. "
+                                       "Используйте переменные (одиночные буквы a-z)"));
+                continue;
+            }
+            
+            // Одиночная буква - переменная
+            if (word.length() == 1) {
+                tokens.push_back(Token(word[0]));
+            } else {
+                // Многосимвольное слово - ошибка
+                tokens.push_back(Token("Недопустимое имя переменной: '" + word + 
+                                       "'. Используйте одиночные латинские буквы (a-z, A-Z)"));
+            }
             continue;
         }
         
