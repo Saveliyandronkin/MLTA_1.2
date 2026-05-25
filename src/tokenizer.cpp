@@ -8,7 +8,6 @@ std::vector<Token> tokenize(const std::string& input) {
     while (i < input.length()) {
         char c = input[i];
         
-        // Пропускаем пробелы
         if (std::isspace(c)) {
             i++;
             continue;

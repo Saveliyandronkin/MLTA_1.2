@@ -10,7 +10,6 @@
 #include <QMenu>
 #include <QAction>
 
-// Предварительное объявление вместо включения заголовка
 struct TruthTable;
 
 class MainWindow : public QMainWindow {

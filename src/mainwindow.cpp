@@ -54,36 +54,29 @@ void MainWindow::setupUI() {
                                "QTableWidget::item:selected { background-color: #3399ff; color: white; }");
     mainLayout->addWidget(tableWidget);
     
-    // ФИО автора
     authorLabel = new QLabel("Автор: Андронкин Савелий Алексеевич (группа 2012)", this);
     authorLabel->setAlignment(Qt::AlignRight);
     authorLabel->setStyleSheet("color: #666; padding: 5px; font-style: italic;");
     mainLayout->addWidget(authorLabel);
     
-    // Подключаем сигналы
     connect(calculateButton, &QPushButton::clicked, this, &MainWindow::onCalculateClicked);
     connect(formulaInput, &QLineEdit::returnPressed, this, &MainWindow::onCalculateClicked);
 }
 
 void MainWindow::setupMenuBar() {
-    // Создаем меню
     QMenuBar* menuBar = new QMenuBar(this);
     setMenuBar(menuBar);
     
-    // Меню "Справка"
     QMenu* helpMenu = menuBar->addMenu("&Справка");
     
-    // Действие "Помощь"
     QAction* helpAction = new QAction("&Помощь", this);
-    helpAction->setShortcut(QKeySequence::HelpContents); // Клавиша F1
+    helpAction->setShortcut(QKeySequence::HelpContents); // F1
     helpAction->setStatusTip("Открыть руководство пользователя");
     connect(helpAction, &QAction::triggered, this, &MainWindow::showHelp);
     helpMenu->addAction(helpAction);
     
-    // Разделитель
     helpMenu->addSeparator();
     
-    // Действие "О программе"
     QAction* aboutAction = new QAction("&О программе", this);
     aboutAction->setStatusTip("Информация о программе");
     connect(aboutAction, &QAction::triggered, [this]() {
@@ -137,7 +130,6 @@ void MainWindow::onCalculateClicked() {
         // 3. Извлечение переменных
         std::vector<char> variables = extractVariables(ast);
         
-        // Эта проверка теперь дублирующая, но оставим для надежности
         if (variables.empty()) {
             deleteAST(ast);
             throw std::runtime_error("Формула не содержит переменных. Используйте буквы a-z или A-Z для обозначения переменных");

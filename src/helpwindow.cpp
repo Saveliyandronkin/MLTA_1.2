@@ -13,13 +13,11 @@ void HelpWindow::setupUI() {
     
     QVBoxLayout* mainLayout = new QVBoxLayout(this);
     
-    // Заголовок
     QLabel* titleLabel = new QLabel("Руководство по использованию программы", this);
     titleLabel->setStyleSheet("font-size: 18px; font-weight: bold; margin: 10px;");
     titleLabel->setAlignment(Qt::AlignCenter);
     mainLayout->addWidget(titleLabel);
     
-    // Текстовая область с информацией
     textBrowser = new QTextBrowser(this);
     textBrowser->setOpenExternalLinks(true);
     
@@ -89,7 +87,6 @@ void HelpWindow::setupUI() {
     textBrowser->setHtml(helpText);
     mainLayout->addWidget(textBrowser);
     
-    // Кнопка закрытия
     QHBoxLayout* buttonLayout = new QHBoxLayout();
     closeButton = new QPushButton("Закрыть", this);
     closeButton->setFixedSize(100, 30);
@@ -98,7 +95,6 @@ void HelpWindow::setupUI() {
     buttonLayout->addStretch();
     mainLayout->addLayout(buttonLayout);
     
-    // Подключаем сигналы
     connect(closeButton, &QPushButton::clicked, this, &HelpWindow::onCloseClicked);
 }
 
